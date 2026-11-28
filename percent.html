@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة النسبة المئوية | أدوات سهلة</title><meta name="description" content="احسب النسبة المئوية من رقم، ونسبة الزيادة والنقصان، والخصم بسهولة."><meta name="theme-color" content="#1f6feb">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="w nav"><a class="logo" href="index.html"><b>✓</b>أدوات سهلة</a><nav><a href="index.html">الرئيسية</a><a href="age.html">حاسبة العمر</a><a href="currency.html">تحويل العملات</a><a href="units.html">تحويل الوحدات</a><a href="percent.html" class=on>النسبة المئوية</a><a href="days.html">عدّاد الأيام</a></nav></div></header>
+<div class="pagehead"><div class="w"><h1>حاسبة النسبة المئوية</h1><p>اختار نوع الحساب واكتب الأرقام.</p></div></div><section><div class="w"><div class="panel"><div class="tabs" id="tabs"></div><div class="row"><div><label id="l1"></label><input type="number" id="x" step="any"></div><div><label id="l2"></label><input type="number" id="y" step="any"></div></div>
+<button class="btn" id="go">احسب</button><div class="res" id="out"></div></div></div></section>
+<footer><div class="w"><div>© 2026 أدوات سهلة. أدوات مجانية بالعربي.</div><div><a href="about.html">من نحن</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">تواصل معنا</a></div></div></footer>
+<script src="app.js"></script><script>const M=[{k:'كام يساوي ٪ من رقم',a:'النسبة (٪)',b:'الرقم',f:(x,y)=>[x/100*y,`${n(x)}٪ من ${n(y)} = ${n(x/100*y,4)}`]},
+{k:'الرقم يمثل كام ٪ من رقم',a:'الرقم الأول',b:'الرقم الثاني',f:(x,y)=>[x/y*100,`${n(x)} يمثل ${n(x/y*100,4)}٪ من ${n(y)}`]},
+{k:'نسبة الزيادة / النقصان',a:'القيمة القديمة',b:'القيمة الجديدة',f:(x,y)=>{const p=(y-x)/Math.abs(x)*100;return[p,`${p>=0?'زيادة':'نقصان'} بنسبة ${n(Math.abs(p),4)}٪`]}},
+{k:'السعر بعد الخصم',a:'السعر الأصلي',b:'نسبة الخصم (٪)',f:(x,y)=>{const v=x*(1-y/100);return[v,`السعر بعد الخصم ${n(v,2)} (وفّرت ${n(x-v,2)})`]}}];
+let c=0;function tabs(){$('tabs').innerHTML='';M.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.k;if(i===c)b.className='on';b.onclick=()=>{c=i;tabs();lab();$('out').className='res'};$('tabs').appendChild(b)})}
+function lab(){$('l1').textContent=M[c].a;$('l2').textContent=M[c].b}
+$('go').onclick=()=>{const x=parseFloat($('x').value),y=parseFloat($('y').value);if(isNaN(x)||isNaN(y)){show($('out'),'اكتب الرقمين.');return}if(c===1&&y===0||c===2&&x===0){show($('out'),'الرقم المقسوم عليه لا يمكن أن يكون صفر.');return}const[r,t]=M[c].f(x,y);show($('out'),`<div class="big">${n(r,4)}${c===1||c===2?'٪':''}</div><p class="note">${t}</p>`)};tabs();lab()</script></body></html>
