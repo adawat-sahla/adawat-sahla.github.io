@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل الوحدات | أدوات سهلة</title><meta name="description" content="حوّل بين وحدات الطول والوزن والحرارة والمساحة والحجم بسهولة."><meta name="theme-color" content="#1f6feb">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="w nav"><a class="logo" href="index.html"><b>✓</b>أدوات سهلة</a><nav><a href="index.html">الرئيسية</a><a href="age.html">حاسبة العمر</a><a href="currency.html">تحويل العملات</a><a href="units.html" class=on>تحويل الوحدات</a><a href="percent.html">النسبة المئوية</a><a href="days.html">عدّاد الأيام</a></nav></div></header>
+<div class="pagehead"><div class="w"><h1>تحويل الوحدات</h1><p>اختار النوع، اكتب القيمة، والنتيجة تظهر فوراً.</p></div></div><section><div class="w"><div class="panel"><div class="tabs" id="tabs"></div><div class="row"><div><label>القيمة</label><input type="number" id="v" value="1" step="any"></div></div>
+<div class="swap" style="margin-top:14px"><div><label>من</label><select id="a"></select></div><button id="sw">⇄</button><div><label>إلى</label><select id="b"></select></div></div>
+<div class="res on" id="out"></div></div></div></section>
+<footer><div class="w"><div>© 2026 أدوات سهلة. أدوات مجانية بالعربي.</div><div><a href="about.html">من نحن</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">تواصل معنا</a></div></div></footer>
+<script src="app.js"></script><script>const U={'الطول':{'متر':1,'كيلومتر':1000,'سنتيمتر':.01,'ملّيمتر':.001,'ميل':1609.344,'ياردة':.9144,'قدم':.3048,'بوصة':.0254},
+'الوزن':{'كيلوجرام':1,'جرام':.001,'طن':1000,'رطل':.45359237,'أوقية':.028349523},
+'المساحة':{'متر مربع':1,'كيلومتر مربع':1e6,'هكتار':1e4,'فدان':4200.833,'قيراط':4200.833/24,'سهم':4200.833/576,'قدم مربع':.09290304},
+'الحجم':{'لتر':1,'مللتر':.001,'متر مكعب':1000,'جالون (أمريكي)':3.785411784,'كوب':.2365882365}};
+const T=['الحرارة'];let cur='الطول';
+function tabs(){$('tabs').innerHTML='';[...Object.keys(U),...T].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k===cur)b.className='on';b.onclick=()=>{cur=k;fill();tabs()};$('tabs').appendChild(b)})}
+function fill(){const L=cur==='الحرارة'?['مئوية','فهرنهايت','كلفن']:Object.keys(U[cur]);for(const id of['a','b']){$(id).innerHTML=L.map(x=>`<option>${x}</option>`).join('')}$('b').selectedIndex=1;calc()}
+function calc(){const v=parseFloat($('v').value);const a=$('a').value,b=$('b').value;if(isNaN(v)){$('out').innerHTML='اكتب قيمة صحيحة.';return}let r;
+if(cur==='الحرارة'){let c=a==='مئوية'?v:a==='فهرنهايت'?(v-32)*5/9:v-273.15;r=b==='مئوية'?c:b==='فهرنهايت'?c*9/5+32:c+273.15}else r=v*U[cur][a]/U[cur][b];
+$('out').innerHTML=`<div class="big">${n(r,6)} ${b}</div><p class="note">${n(v,6)} ${a} = ${n(r,6)} ${b}</p>`}
+['v','a','b'].forEach(i=>$(i).oninput=calc);$('sw').onclick=()=>{const x=$('a').selectedIndex;$('a').selectedIndex=$('b').selectedIndex;$('b').selectedIndex=x;calc()};tabs();fill()</script></body></html>
