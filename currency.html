@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل العملات | أدوات سهلة</title><meta name="description" content="حوّل بين الجنيه المصري والدولار واليورو والريال السعودي والدرهم بأسعار محدّثة."><meta name="theme-color" content="#1f6feb">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="w nav"><a class="logo" href="index.html"><b>✓</b>أدوات سهلة</a><nav><a href="index.html">الرئيسية</a><a href="age.html">حاسبة العمر</a><a href="currency.html" class=on>تحويل العملات</a><a href="units.html">تحويل الوحدات</a><a href="percent.html">النسبة المئوية</a><a href="days.html">عدّاد الأيام</a></nav></div></header>
+<div class="pagehead"><div class="w"><h1>تحويل العملات</h1><p>أسعار الصرف بتتحدّث من الإنترنت.</p></div></div><section><div class="w"><div class="panel"><div class="row"><div><label>المبلغ</label><input type="number" id="amt" value="100" min="0" step="any"></div></div>
+<div class="swap" style="margin-top:14px"><div><label>من</label><select id="from"></select></div><button id="sw" title="عكس">⇄</button><div><label>إلى</label><select id="to"></select></div></div>
+<button class="btn" id="go">حوّل</button><div class="res" id="out"></div><p class="note" id="stamp">بنجيب الأسعار...</p></div>
+<div class="txt faq"><h2>ملاحظة مهمة</h2><p>الأسعار هنا استرشادية من مصدر عام، وسعر البنك أو السوق الفعلي ممكن يختلف. اتأكد من سعر الجهة اللي هتتعامل معاها قبل أي عملية.</p></div></div></section>
+<footer><div class="w"><div>© 2026 أدوات سهلة. أدوات مجانية بالعربي.</div><div><a href="about.html">من نحن</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">تواصل معنا</a></div></div></footer>
+<script src="app.js"></script><script>const C={EGP:'جنيه مصري',USD:'دولار أمريكي',EUR:'يورو',SAR:'ريال سعودي',AED:'درهم إماراتي',KWD:'دينار كويتي',GBP:'جنيه إسترليني',QAR:'ريال قطري',JOD:'دينار أردني',TRY:'ليرة تركية'};let R=null;
+for(const k in C){for(const id of['from','to']){const o=document.createElement('option');o.value=k;o.textContent=k+' - '+C[k];$(id).appendChild(o)}}$('from').value='USD';$('to').value='EGP';
+function conv(){const o=$('out');if(!R){show(o,'مقدرناش نجيب الأسعار دلوقتي. جرّب تاني بعد شوية.');return}const a=parseFloat($('amt').value);if(isNaN(a)){show(o,'اكتب مبلغ صحيح.');return}const f=$('from').value,t=$('to').value;const v=a/R[f]*R[t];const r=R[t]/R[f];
+show(o,`<div class="big">${n(v,2)} ${t}</div><p class="note">${n(a,2)} ${f} = ${n(v,2)} ${t} · سعر الوحدة: 1 ${f} = ${n(r,4)} ${t}</p>`)}
+$('go').onclick=conv;$('sw').onclick=()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;conv()};
+fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{R=j.rates;$('stamp').textContent='آخر تحديث للأسعار: '+new Date(j.time_last_update_utc).toLocaleDateString('ar-EG',{dateStyle:'long'});conv()}).catch(()=>{$('stamp').textContent='تعذّر تحميل الأسعار.'})</script></body></html>
